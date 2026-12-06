@@ -1,0 +1,66 @@
+ASA VENDE ÔNIBUS - ETAPA 2: BANCO DE DADOS E ADMIN
+====================================================
+
+O que tem neste pacote
+----------------------
+- banco/asa_novo.sql  -> cria as tabelas e traz os 28 veículos, as 240 fotos,
+                         os tipos, chassis, motores e carrocerias do site atual.
+- NOVO/               -> os arquivos do admin, para enviar ao servidor.
+
+O site atual NÃO é alterado. As fotos continuam na pasta public_html/fotos,
+que os dois sites usam.
+
+
+PASSO 1 - Importar o banco
+--------------------------
+1. Abra o phpMyAdmin pelo cPanel.
+2. Na lista da esquerda, clique no banco asavende_onbus75.
+3. Clique na aba "Importar".
+4. Em "Arquivo para importar", escolha o arquivo asa_novo.sql.
+5. Clique em "Importar" (ou "Executar") no fim da página.
+   Deve aparecer uma mensagem verde dizendo que a importação terminou.
+
+
+PASSO 2 - Colocar a senha do banco
+----------------------------------
+1. Abra o arquivo NOVO/inc/config.php no Bloco de Notas.
+2. Na linha  define('DB_PASS', 'COLOQUE_A_SENHA_AQUI');
+   troque COLOQUE_A_SENHA_AQUI pela senha do usuário asavende_onbus75
+   (a que você criou no cPanel). Mantenha as aspas simples.
+3. Salve o arquivo.
+
+
+PASSO 3 - Enviar os arquivos
+----------------------------
+No FileZilla, envie a pasta NOVO inteira para dentro de public_html.
+Ficará assim: public_html/NOVO/admin, public_html/NOVO/inc ...
+
+Atenção: já existe uma pasta NOVO no servidor. Se ela tiver arquivos,
+não misture: renomeie a pasta deste pacote (por exemplo, "novosite")
+antes de enviar. O sistema funciona com qualquer nome de pasta.
+
+
+PASSO 4 - Criar o seu usuário
+-----------------------------
+Abra no navegador:
+   https://www.asavendeonibus.com.br/NOVO/admin/instalar.php
+
+A página confere se está tudo certo (banco, tabelas, pasta de fotos)
+e pede o seu nome, usuário e senha. Depois de criar o primeiro usuário,
+essa página se bloqueia sozinha.
+
+Depois disso, o admin fica em:
+   https://www.asavendeonibus.com.br/NOVO/admin/
+
+Se a página apontar problema na pasta de fotos: no FileZilla, clique com
+o botão direito em public_html/fotos > "Permissões de arquivo" > 755.
+
+
+Observações
+-----------
+- Fotos do site antigo, quando excluídas no admin novo, saem do cadastro
+  mas o arquivo continua no servidor (para não quebrar o site antigo).
+- Os textos de "Quem Somos" e os contatos já vêm preenchidos; confira em
+  Site > Textos e contatos.
+- Os avisos por e-mail começam a funcionar na etapa 3, junto com os
+  formulários do site.

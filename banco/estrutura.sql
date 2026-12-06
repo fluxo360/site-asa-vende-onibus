@@ -1,0 +1,165 @@
+-- ASA Vende Ônibus - estrutura do banco novo
+SET NAMES utf8mb4;
+SET FOREIGN_KEY_CHECKS = 0;
+
+DROP TABLE IF EXISTS veiculo_fotos;
+DROP TABLE IF EXISTS veiculos;
+DROP TABLE IF EXISTS tipos;
+DROP TABLE IF EXISTS chassis;
+DROP TABLE IF EXISTS motores;
+DROP TABLE IF EXISTS carrocerias;
+DROP TABLE IF EXISTS procurados;
+DROP TABLE IF EXISTS contatos;
+DROP TABLE IF EXISTS banners;
+DROP TABLE IF EXISTS parceiros;
+DROP TABLE IF EXISTS configuracoes;
+DROP TABLE IF EXISTS usuarios;
+DROP TABLE IF EXISTS tentativas_login;
+
+CREATE TABLE usuarios (
+  id INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  nome VARCHAR(100) NOT NULL,
+  login VARCHAR(60) NOT NULL,
+  email VARCHAR(150) NOT NULL DEFAULT '',
+  senha_hash VARCHAR(255) NOT NULL,
+  ativo TINYINT(1) NOT NULL DEFAULT 1,
+  ultimo_login DATETIME NULL,
+  criado_em DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (id),
+  UNIQUE KEY uk_login (login)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE tentativas_login (
+  id INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  ip VARCHAR(45) NOT NULL,
+  quando DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (id),
+  KEY idx_ip (ip, quando)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE tipos (
+  id INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  nome VARCHAR(60) NOT NULL,
+  ordem INT NOT NULL DEFAULT 0,
+  PRIMARY KEY (id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE chassis (
+  id INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  nome VARCHAR(60) NOT NULL,
+  PRIMARY KEY (id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE motores (
+  id INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  nome VARCHAR(60) NOT NULL,
+  PRIMARY KEY (id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE carrocerias (
+  id INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  nome VARCHAR(60) NOT NULL,
+  PRIMARY KEY (id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE veiculos (
+  id INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  ref VARCHAR(20) NOT NULL DEFAULT '',
+  titulo VARCHAR(150) NOT NULL,
+  tipo_id INT UNSIGNED NULL,
+  chassi_id INT UNSIGNED NULL,
+  ano_chassi SMALLINT NULL,
+  motor_id INT UNSIGNED NULL,
+  carroceria_id INT UNSIGNED NULL,
+  ano_carroceria SMALLINT NULL,
+  lotacao SMALLINT NULL,
+  caracteristicas TEXT NULL,
+  preco DECIMAL(12,2) NULL,
+  destaque TINYINT(1) NOT NULL DEFAULT 0,
+  status ENUM('disponivel','reservado','vendido') NOT NULL DEFAULT 'disponivel',
+  ordem INT NOT NULL DEFAULT 0,
+  foto_principal_id INT UNSIGNED NULL,
+  criado_em DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  atualizado_em DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  PRIMARY KEY (id),
+  KEY idx_tipo (tipo_id),
+  KEY idx_status (status),
+  CONSTRAINT fk_v_tipo FOREIGN KEY (tipo_id) REFERENCES tipos (id),
+  CONSTRAINT fk_v_chassi FOREIGN KEY (chassi_id) REFERENCES chassis (id),
+  CONSTRAINT fk_v_motor FOREIGN KEY (motor_id) REFERENCES motores (id),
+  CONSTRAINT fk_v_carroceria FOREIGN KEY (carroceria_id) REFERENCES carrocerias (id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE veiculo_fotos (
+  id INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  veiculo_id INT UNSIGNED NOT NULL,
+  arquivo_mini VARCHAR(150) NOT NULL,
+  arquivo_full VARCHAR(150) NOT NULL,
+  ordem INT NOT NULL DEFAULT 0,
+  origem ENUM('legado','novo') NOT NULL DEFAULT 'novo',
+  PRIMARY KEY (id),
+  KEY idx_veiculo (veiculo_id),
+  CONSTRAINT fk_f_veiculo FOREIGN KEY (veiculo_id) REFERENCES veiculos (id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE procurados (
+  id INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  nome VARCHAR(100) NOT NULL,
+  empresa VARCHAR(150) NOT NULL DEFAULT '',
+  email VARCHAR(150) NOT NULL DEFAULT '',
+  telefone VARCHAR(40) NOT NULL DEFAULT '',
+  cidade VARCHAR(100) NOT NULL DEFAULT '',
+  tipo_id INT UNSIGNED NULL,
+  ano_minimo SMALLINT NULL,
+  preco_maximo DECIMAL(12,2) NULL,
+  descricao TEXT NOT NULL,
+  status ENUM('pendente','publicado','encerrado') NOT NULL DEFAULT 'pendente',
+  criado_em DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (id),
+  KEY idx_status (status)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE contatos (
+  id INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  origem ENUM('contato','novidades','interesse','oferta') NOT NULL DEFAULT 'contato',
+  nome VARCHAR(100) NOT NULL DEFAULT '',
+  empresa VARCHAR(150) NOT NULL DEFAULT '',
+  email VARCHAR(150) NOT NULL DEFAULT '',
+  telefone VARCHAR(40) NOT NULL DEFAULT '',
+  cidade VARCHAR(100) NOT NULL DEFAULT '',
+  assunto VARCHAR(200) NOT NULL DEFAULT '',
+  mensagem TEXT NULL,
+  referencia_id INT UNSIGNED NULL,
+  lido TINYINT(1) NOT NULL DEFAULT 0,
+  criado_em DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (id),
+  KEY idx_origem (origem)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE banners (
+  id INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  titulo VARCHAR(150) NOT NULL DEFAULT '',
+  imagem VARCHAR(150) NOT NULL,
+  link VARCHAR(255) NOT NULL DEFAULT '',
+  ordem INT NOT NULL DEFAULT 0,
+  ativo TINYINT(1) NOT NULL DEFAULT 1,
+  PRIMARY KEY (id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE parceiros (
+  id INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  nome VARCHAR(100) NOT NULL,
+  logo VARCHAR(150) NOT NULL DEFAULT '',
+  link VARCHAR(255) NOT NULL DEFAULT '',
+  ordem INT NOT NULL DEFAULT 0,
+  ativo TINYINT(1) NOT NULL DEFAULT 1,
+  PRIMARY KEY (id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE configuracoes (
+  chave VARCHAR(60) NOT NULL,
+  valor TEXT NULL,
+  PRIMARY KEY (chave)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+SET FOREIGN_KEY_CHECKS = 1;

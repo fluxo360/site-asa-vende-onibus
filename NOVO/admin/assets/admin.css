@@ -1,0 +1,117 @@
+:root{
+  --azul:#12306E; --azul-escuro:#0B1F4A; --azul-claro:#E8EEF9;
+  --vermelho:#D62718; --vermelho-escuro:#A81B10; --ouro:#F2B33D;
+  --cinza:#5B6170; --cinza-claro:#F3F4F7; --borda:#DDE0E7; --texto:#1E2330;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,system-ui,Arial,sans-serif;font-size:15px;color:var(--texto);background:var(--cinza-claro);line-height:1.45}
+a{color:var(--azul)}a:hover{color:var(--azul-escuro)}
+h1,h2,h3{font-family:Archivo,Inter,Arial,sans-serif;color:var(--azul);margin:0 0 .6em}
+h1{font-size:26px;font-weight:900}h2{font-size:19px}h3{font-size:16px}
+img{max-width:100%}
+
+/* Topo */
+.topo{background:var(--azul);color:#fff;position:sticky;top:0;z-index:20;box-shadow:0 2px 6px rgba(0,0,0,.15)}
+.topo-in{max-width:1280px;margin:0 auto;padding:6px 16px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.topo-logo{display:flex;align-items:center;gap:8px;color:#fff;text-decoration:none;font-weight:700}
+.topo-logo:hover{color:#fff}
+.topo-logo .logo-asa{width:72px;height:auto}
+.topo-logo span{font-size:13px;letter-spacing:2px;text-transform:uppercase;opacity:.85}
+.menu{display:flex;align-items:center;gap:2px;flex-wrap:wrap;margin-left:auto}
+.menu>a,.submenu>button{color:#fff;text-decoration:none;padding:10px 12px;border-radius:6px;font:600 14px Inter,Arial,sans-serif;background:none;border:0;cursor:pointer}
+.menu>a:hover,.submenu>button:hover,.menu .ativo{background:rgba(255,255,255,.14);color:#fff}
+.submenu{position:relative}
+.submenu>div{display:none;position:absolute;right:0;top:100%;background:#fff;border-radius:8px;box-shadow:0 8px 24px rgba(0,0,0,.18);min-width:200px;padding:6px;z-index:30}
+.submenu:hover>div,.submenu:focus-within>div{display:block}
+.submenu>div a{display:block;padding:9px 12px;border-radius:6px;color:var(--texto);text-decoration:none}
+.submenu>div a:hover{background:var(--azul-claro)}
+.selo{display:inline-block;min-width:20px;padding:1px 6px;border-radius:10px;background:var(--ouro);color:var(--azul-escuro);font-size:12px;text-align:center}
+.menu-botao{display:none;margin-left:auto;background:rgba(255,255,255,.14);color:#fff;border:0;border-radius:6px;padding:10px 14px;font-weight:700}
+@media (max-width:900px){
+  .menu-botao{display:block}
+  .menu{display:none;width:100%;flex-direction:column;align-items:stretch;padding-bottom:8px}
+  .menu.aberto{display:flex}
+  .submenu>div{position:static;display:block;box-shadow:none;background:transparent;padding:0 0 0 12px}
+  .submenu>div a{color:#fff}
+  .submenu>div a:hover{background:rgba(255,255,255,.14)}
+  .submenu>button{width:100%;text-align:left;opacity:.7;cursor:default}
+}
+
+/* Conteúdo */
+.conteudo{max-width:1280px;margin:0 auto;padding:24px 16px 48px}
+.rodape{text-align:center;color:var(--cinza);font-size:13px;padding:16px}
+.cabecalho{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.cabecalho h1{margin:0}
+.cartao{background:#fff;border:1px solid var(--borda);border-radius:12px;padding:20px;margin-bottom:20px}
+.grade{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
+.numero{font:900 34px Archivo,Arial,sans-serif;color:var(--azul)}
+.numero-legenda{color:var(--cinza);font-size:14px}
+.muted{color:var(--cinza);font-size:14px}
+
+/* Avisos */
+.aviso{padding:12px 16px;border-radius:8px;margin-bottom:14px;font-weight:600;border:1px solid}
+.aviso-ok{background:#E8EEF9;border-color:#9DB3E0;color:var(--azul-escuro)}
+.aviso-erro{background:#FDECEA;border-color:#F0A39C;color:#8A1409}
+.aviso-info,.aviso-alerta{background:#FFF6E0;border-color:#F2CD7E;color:#6B4A00}
+
+/* Botões */
+.botao{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:40px;padding:8px 16px;border-radius:8px;border:1px solid var(--borda);background:#fff;color:var(--texto);font:600 14px Inter,Arial,sans-serif;cursor:pointer;text-decoration:none;white-space:nowrap}
+.botao:hover{border-color:var(--azul);color:var(--azul)}
+.botao-primario{background:var(--azul);border-color:var(--azul);color:#fff}
+.botao-primario:hover{background:var(--azul-escuro);color:#fff}
+.botao-perigo{color:var(--vermelho-escuro);border-color:#F0A39C}
+.botao-perigo:hover{background:var(--vermelho);border-color:var(--vermelho);color:#fff}
+.botao-pequeno{min-height:32px;padding:4px 10px;font-size:13px}
+.botao-largo{width:100%}
+.acoes{display:flex;gap:6px;flex-wrap:wrap}
+form.inline{display:inline}
+
+/* Formulários */
+.form label{display:block;font-weight:600;font-size:14px;margin-bottom:14px}
+.form input[type=text],.form input[type=email],.form input[type=password],.form input[type=number],.form input[type=url],.form input[type=tel],.form select,.form textarea,.filtros input,.filtros select{display:block;width:100%;margin-top:5px;padding:9px 11px;border:1px solid #C5CAD5;border-radius:8px;font:15px Inter,Arial,sans-serif;background:#fff;color:var(--texto)}
+.form textarea{min-height:140px;resize:vertical}
+.form input:focus,.form select:focus,.form textarea:focus{outline:2px solid var(--azul);outline-offset:1px;border-color:var(--azul)}
+.form .dica{display:block;font-weight:400;color:var(--cinza);font-size:13px;margin-top:4px}
+.form-colunas{display:grid;gap:0 18px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.check{display:flex!important;align-items:center;gap:8px}
+.check input{width:18px;height:18px}
+.filtros{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end;margin-bottom:16px}
+.filtros label{font-size:13px;font-weight:600}
+.filtros input,.filtros select{min-width:160px}
+
+/* Tabelas */
+.tabela-box{overflow-x:auto;background:#fff;border:1px solid var(--borda);border-radius:12px}
+table.tabela{width:100%;border-collapse:collapse;font-size:14px}
+.tabela th{text-align:left;background:var(--azul-claro);color:var(--azul-escuro);padding:10px 12px;font-weight:700;white-space:nowrap}
+.tabela td{padding:10px 12px;border-top:1px solid var(--borda);vertical-align:middle}
+.tabela tr.nao-lido td{font-weight:600;background:#FFFBF0}
+.tabela .miniatura{width:96px;height:64px;object-fit:cover;border-radius:6px;background:var(--cinza-claro);display:block}
+.sem-foto{width:96px;height:64px;border-radius:6px;background:var(--cinza-claro);color:var(--cinza);font-size:11px;display:flex;align-items:center;justify-content:center;text-align:center}
+.etiqueta{display:inline-block;padding:2px 9px;border-radius:12px;font-size:12px;font-weight:700;white-space:nowrap}
+.e-disponivel,.e-publicado{background:var(--azul-claro);color:var(--azul-escuro)}
+.e-reservado,.e-pendente{background:#FFF0C7;color:#6B4A00}
+.e-vendido,.e-encerrado{background:#ECEDF1;color:#4A505E}
+.e-destaque{background:var(--ouro);color:#3D2A00}
+.vazio{padding:28px;text-align:center;color:var(--cinza)}
+
+/* Galeria */
+.galeria{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(180px,1fr))}
+.foto{background:#fff;border:2px solid var(--borda);border-radius:10px;overflow:hidden;cursor:grab}
+.foto.principal{border-color:var(--ouro)}
+.foto.arrastando{opacity:.4}
+.foto.alvo{border-color:var(--azul);border-style:dashed}
+.foto img{width:100%;height:130px;object-fit:cover;display:block;pointer-events:none}
+.foto .barra{padding:8px;display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.zona-envio{border:2px dashed #9DB3E0;border-radius:12px;padding:22px;text-align:center;background:#F7F9FD}
+
+/* Login */
+.pagina-login{display:flex;align-items:center;justify-content:center;min-height:100vh;padding:16px;background:var(--azul)}
+.caixa-login{background:#fff;border-radius:16px;padding:32px;width:100%;max-width:380px;box-shadow:0 12px 40px rgba(0,0,0,.25)}
+.caixa-larga{max-width:560px}
+.caixa-login .logo-asa{display:block;width:150px;margin:0 auto 12px}
+.caixa-login h1{text-align:center;font-size:20px}
+.checklist{list-style:none;padding:0;margin:0 0 20px}
+.checklist li{padding:10px 12px;border-radius:8px;margin-bottom:6px;background:var(--cinza-claro)}
+.checklist li.falha{background:#FDECEA}
+.checklist span{display:block;font-size:13px;margin-top:4px}
+.mensagem-texto{white-space:pre-line;background:var(--cinza-claro);border-radius:8px;padding:12px}

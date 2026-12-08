@@ -44,6 +44,10 @@ switch ($tipo) {
         if ($nome === '' || $email === '') {
             erro_volta('Preencha seu nome e e-mail.', $voltar);
         }
+        try {
+            q('DELETE FROM descadastros WHERE email = ?', [mb_strtolower($email)]);
+        } catch (Exception $e) {
+        }
         registrar_contato(['origem' => 'novidades', 'nome' => $nome, 'email' => $email, 'empresa' => $empresa, 'assunto' => 'Quer receber novidades']);
         enviar_aviso('Novo cadastro para receber novidades', ['Nome' => $nome, 'E-mail' => $email, 'Empresa' => $empresa], $email);
         msg_site('ok', 'Pronto! Você vai receber as novidades da ASA.');

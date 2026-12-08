@@ -14,6 +14,40 @@
     if (msg && !window.confirm(msg)) { e.preventDefault(); }
   });
 
+  // Confirmação em botões específicos
+  document.querySelectorAll('[data-confirmar-botao]').forEach(function (b) {
+    b.addEventListener('click', function (e) {
+      if (!window.confirm(b.getAttribute('data-confirmar-botao'))) { e.preventDefault(); }
+    });
+  });
+
+  // Envio de novidades em lotes
+  var prog = document.getElementById('progresso-envio');
+  if (prog && prog.getAttribute('data-concluido') !== '1') {
+    var barra = prog.querySelector('.barra-progresso div'), txt = document.getElementById('progresso-texto');
+    var lote = function () {
+      var fd = new FormData();
+      fd.append('csrf', window.CSRF); fd.append('acao', 'lote'); fd.append('envio', prog.getAttribute('data-envio'));
+      fetch('novidades.php', { method: 'POST', body: fd, credentials: 'same-origin' })
+        .then(function (r) { return r.json(); })
+        .then(function (j) {
+          if (j.erro) { txt.textContent = j.erro; return; }
+          var feitos = j.enviados + j.falhas;
+          barra.style.width = (j.total ? Math.round(feitos / j.total * 100) : 100) + '%';
+          txt.textContent = j.enviados + ' de ' + j.total + ' enviados' + (j.falhas ? ' · ' + j.falhas + ' com falha' : '');
+          if (j.concluido) { txt.textContent += ' · Envio concluído!'; return; }
+          if (j.pausa_limite) {
+            txt.textContent += ' · Limite de e-mails por hora atingido. O envio continua sozinho em alguns minutos (deixe a página aberta).';
+            setTimeout(lote, 5 * 60 * 1000);
+          } else {
+            setTimeout(lote, 1500);
+          }
+        })
+        .catch(function () { txt.textContent += ' · Falha de conexão. Tentando de novo em 30 segundos…'; setTimeout(lote, 30000); });
+    };
+    lote();
+  }
+
   // Máscara de preço: 280000 -> 280.000,00
   document.querySelectorAll('input[data-preco]').forEach(function (inp) {
     inp.addEventListener('input', function () {

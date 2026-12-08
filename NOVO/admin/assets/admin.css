@@ -115,3 +115,5 @@ table.tabela{width:100%;border-collapse:collapse;font-size:14px}
 .checklist li.falha{background:#FDECEA}
 .checklist span{display:block;font-size:13px;margin-top:4px}
 .mensagem-texto{white-space:pre-line;background:var(--cinza-claro);border-radius:8px;padding:12px}
+.barra-progresso{height:18px;background:var(--cinza-claro);border-radius:10px;overflow:hidden;border:1px solid var(--borda)}
+.barra-progresso div{height:100%;background:var(--azul);transition:width .4s}

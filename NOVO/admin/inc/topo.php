@@ -41,8 +41,9 @@ function __ativo($m, $atual) { return $m === $atual ? ' class="ativo"' : ''; }
       <a href="procurados.php"<?= __ativo('procurados', $menu) ?>>Ônibus Procurado<?php if ($__pendentes): ?> <b class="selo"><?= $__pendentes ?></b><?php endif; ?></a>
       <a href="contatos.php"<?= __ativo('contatos', $menu) ?>>Contatos<?php if ($__naoLidos): ?> <b class="selo"><?= $__naoLidos ?></b><?php endif; ?></a>
       <div class="submenu">
-        <button type="button"<?= __ativo('site', $menu) ?>>Site</button>
+        <button type="button"<?= (in_array($menu, ['site', 'novidades'], true) ? ' class="ativo"' : '') ?>>Site</button>
         <div>
+          <a href="novidades.php">Enviar novidades</a>
           <a href="banners.php">Banners</a>
           <a href="parceiros.php">Parceiros</a>
           <a href="configuracoes.php">Textos e contatos</a>

@@ -146,7 +146,7 @@ function enviar_aviso($assunto, array $campos, $responderPara = '')
     if ($para === '' || !filter_var($para, FILTER_VALIDATE_EMAIL)) {
         return false;
     }
-    $host = preg_replace('/^www\./', '', (string)($_SERVER['HTTP_HOST'] ?? 'asavendeonibus.com.br'));
+    $host = preg_replace('/^www\./', '', explode(':', (string)($_SERVER['HTTP_HOST'] ?? ''))[0]);
     $host = preg_replace('/[^a-z0-9.\-]/i', '', $host) ?: 'asavendeonibus.com.br';
     $corpo = '';
     foreach ($campos as $rotulo => $valor) {

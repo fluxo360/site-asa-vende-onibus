@@ -28,7 +28,7 @@ h3{font-size:18px;font-weight:800}
 .faixa-contato a:hover{color:var(--ouro)}
 .topo{background:var(--azul);position:sticky;top:0;z-index:50;box-shadow:0 2px 10px rgba(0,0,0,.18)}
 .topo-in{display:flex;align-items:center;gap:20px;min-height:84px}
-.topo-logo .logo-asa{width:118px;height:auto;display:block}
+.topo-logo .logo-asa{height:72px;width:auto;display:block;border-radius:8px}
 .menu{display:flex;gap:2px;margin-left:auto;flex-wrap:wrap}
 .menu a{color:#fff;text-decoration:none;font-weight:600;font-size:15px;padding:10px 13px;border-radius:8px}
 .menu a:hover{background:rgba(255,255,255,.12);color:#fff}
@@ -40,7 +40,7 @@ h3{font-size:18px;font-weight:800}
   .menu.aberto{display:flex}
   .menu a{padding:13px 12px}
   .faixa-contato span:first-child{display:none}
-  .topo-in{min-height:70px}.topo-logo .logo-asa{width:96px}
+  .topo-in{min-height:70px}.topo-logo .logo-asa{height:56px}
 }
 
 /* Botões */
@@ -215,7 +215,7 @@ h3{font-size:18px;font-weight:800}
 /* Rodapé */
 .rodape{background:var(--azul-escuro);color:#C9D6F2;padding:44px 0 0;font-size:15px}
 .rodape-grade{display:grid;gap:32px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
-.rodape .logo-asa{width:120px;margin-bottom:10px}
+.rodape .logo-asa{height:72px;width:auto;margin-bottom:12px;border-radius:8px}
 .rodape h2{color:#fff;font-size:17px;margin-bottom:12px}
 .rodape ul{list-style:none;padding:0;margin:0}
 .rodape li{margin-bottom:6px}

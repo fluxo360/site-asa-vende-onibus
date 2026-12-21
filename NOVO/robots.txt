@@ -1,0 +1,6 @@
+User-agent: *
+Disallow: /admin/
+Disallow: /enviar.php
+Disallow: /descadastrar.php
+
+Sitemap: https://www.asavendeonibus.com.br/sitemap.php
